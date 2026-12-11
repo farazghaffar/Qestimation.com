@@ -1,4 +1,4 @@
-# Qestimation
+# Quick Estimation
 
 > Construction estimating and cost management for builders, contractors and developers in Australia.
 
