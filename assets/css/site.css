@@ -1,0 +1,103 @@
+/* Qestimation – one-page site */
+:root {
+  --bg: #000;
+  --text: #fff;
+  --muted: #a9a9a9;
+  --line: #d4d4d4;
+  --title: #d9d9d9;
+  --err: #ff8a80;
+  --ok: #8fe3a5;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+  --caps: "Montserrat", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 68vh; min-height: 68svh; display: flex; flex-direction: column; overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; background: #333 center/cover no-repeat;
+  background-image: url("../img/hero.jpg");
+  background-image: image-set(url("../img/hero.webp") type("image/webp"), url("../img/hero.jpg") type("image/jpeg"));
+  transform: scale(1.04); animation: heroIn 1.6s ease-out forwards; }
+@keyframes heroIn { to { transform: scale(1); } }
+.hero__shade { position: absolute; inset: 0; background: rgba(0,0,0,.38); }
+.hero__bar { position: relative; z-index: 1; text-align: center; padding: 22px 24px 0; }
+.hero__brand { display: inline-block; max-width: 420px; font: 600 22px/1.25 var(--caps); letter-spacing: .143em; text-transform: uppercase; text-decoration: none; color: #fff; }
+.hero__body { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px 72px; }
+.hero__title { margin: 0; max-width: 760px; text-align: center; font: 400 clamp(32px, 4.6vw, 48px)/1.25 var(--serif); text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+
+/* ---------- Contact ---------- */
+.contact { padding: 56px 24px 72px; text-align: center; }
+.contact__title { margin: 0; font: 400 clamp(30px, 3.6vw, 38px)/1.25 var(--serif); color: var(--title); }
+.contact__rule { width: 60px; margin: 24px auto; border: 0; border-top: 1px solid #555; }
+.contact__lead { margin: 0 0 32px; font: 400 20px/1.4 var(--sans); }
+
+.cform { max-width: 608px; margin: 0 auto; text-align: left; }
+.field { position: relative; margin-bottom: 24px; }
+.field input, .field textarea { width: 100%; display: block; padding: 22px 16px 8px; background: transparent; color: #fff; border: 1px solid var(--line); border-radius: 4px; font: 400 16px/1.5 var(--sans); outline: none; transition: border-color .15s, box-shadow .15s; }
+.field textarea { min-height: 202px; resize: vertical; }
+.field input:focus, .field textarea:focus { border-color: #fff; box-shadow: 0 0 0 1px #fff; }
+.field label { position: absolute; left: 17px; top: 15px; color: var(--muted); font-size: 16px; pointer-events: none; transition: top .15s, font-size .15s; }
+.field input:focus + label, .field input:not(:placeholder-shown) + label,
+.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label { top: 4px; font-size: 12px; }
+.field.is-invalid input { border-color: var(--err); }
+.field__err { display: block; min-height: 0; margin-top: 4px; font-size: 14px; color: var(--err); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.check { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0 24px; color: var(--muted); font-size: 16px; cursor: pointer; }
+.check input { position: absolute; opacity: 0; }
+.check__box { flex: none; width: 22px; height: 22px; border: 1px solid #777; border-radius: 3px; position: relative; transition: background .15s, border-color .15s; }
+.check input:checked + .check__box { background: #fff; border-color: #fff; }
+.check input:checked + .check__box::after { content: ""; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.check input:focus-visible + .check__box { outline: 2px solid #fff; outline-offset: 2px; }
+
+.btn { display: block; margin: 0 auto; min-width: 101px; padding: 16px 32px; background: #fff; color: #000; border: 1px solid #fff; border-radius: 4px; font: 700 14px/1.2 var(--sans); letter-spacing: .125em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover, .btn:focus-visible { background: #e6e6e6; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn--sm { padding: 10px 20px; margin: 0; }
+.btn--light { margin: 0; }
+.form-msg { margin: 20px 0 0; text-align: center; font-size: 15px; min-height: 1em; }
+.form-msg.ok { color: var(--ok); }
+.form-msg.err { color: var(--err); }
+
+/* ---------- Footer ---------- */
+.footer { padding: 56px 7% 64px; color: var(--muted); font-size: 15px; }
+.footer p { margin: 0; }
+
+/* ---------- Chat ---------- */
+.chat-btn { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 58px; height: 58px; border-radius: 50%; border: 0; background: #b8b8b8; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform .2s, background .2s; }
+.chat-btn:hover { transform: scale(1.06); background: #9e9e9e; }
+.chat { position: fixed; right: 24px; bottom: 96px; z-index: 41; width: min(340px, calc(100vw - 32px)); background: #fff; color: #111; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,.45); overflow: hidden; animation: pop .2s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+.chat__head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #111; color: #fff; }
+.chat__close { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.chat__body { padding: 16px; max-height: 220px; overflow-y: auto; }
+.chat__msg { margin: 0 0 10px; padding: 10px 12px; background: #f0f0f0; border-radius: 10px 10px 10px 2px; font-size: 15px; }
+.chat__msg--me { background: #111; color: #fff; border-radius: 10px 10px 2px 10px; margin-left: 30px; }
+.chat__form { display: grid; gap: 8px; padding: 0 16px 16px; }
+.chat__form textarea, .chat__form input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font: 15px/1.4 var(--sans); resize: none; }
+.chat__form .btn { background: #111; color: #fff; border-color: #111; justify-self: end; }
+
+/* ---------- Cookie banner ---------- */
+.cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 7%; background: #1a1a1a; color: #fff; box-shadow: 0 -4px 20px rgba(0,0,0,.4); animation: up .3s ease-out; }
+@keyframes up { from { transform: translateY(100%); } }
+.cookie__text p { margin: 4px 0 0; color: #c8c8c8; font-size: 15px; }
+body.has-cookie .chat-btn { bottom: 130px; }
+body.has-cookie .chat { bottom: 200px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero { min-height: 60vh; min-height: 60svh; }
+  .hero__brand { font-size: 18px; }
+  .cookie { flex-direction: column; align-items: stretch; text-align: left; }
+  .cookie .btn { width: 100%; }
+  .footer { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero__bg { transform: none; }
+}

@@ -3,8 +3,8 @@
  "short_name": "Qestimation",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#1c2646",
+ "background_color": "#000000",
+ "theme_color": "#000000",
  "icons": [
   {
    "src": "assets/img/icon-192.png",
